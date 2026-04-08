@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shmiksi — Ръчно изработени стъклени бижута</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Josefin+Sans:wght@100;200;300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo">
+            <img src="logo-2.png" alt="Shmikski" style="height:50px; width:auto; display:block;">
+        </a>
+        <div class="nav-color-rule" aria-hidden="true">
+            <span style="background:#E84040;"></span>
+            <span style="background:#E88020;"></span>
+            <span style="background:#3B80D0;"></span>
+            <span style="background:#D4BC08;"></span>
+            <span style="background:#5A9030;"></span>
+            <span style="background:#D43030;"></span>
+            <span style="background:#3B80D0;"></span>
+            <span style="background:#E84040;"></span>
+            <span style="background:#D4BC08;"></span>
+            <span style="background:#E88020;"></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#collection">Колекция</a></li>
+            <li><a href="#about">За нас</a></li>
+            <li><a href="#contact">Контакт</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#collection" onclick="closeMenu()">Колекция</a></li>
+            <li><a href="#about" onclick="closeMenu()">За нас</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Контакт</a></li>
+        </ul>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-blob hero-blob--1"></div>
+        <div class="hero-blob hero-blob--2"></div>
+        <div class="hero-blob hero-blob--3"></div>
+        <div class="hero-blob hero-blob--4"></div>
+
+        <!-- Glass shapes — inspired by the actual jewellery pieces -->
+
+        <!-- Green flame cluster (top-left) — compound flame shape -->
+        <div class="gdeco gdeco-green-flame" aria-hidden="true">
+            <div class="gflame gflame-outer"></div>
+            <div class="gflame gflame-inner"></div>
+            <div class="gflame-core"></div>
+        </div>
+
+        <!-- Amber teardrop cluster (bottom-right) — Кехлибарен взрив -->
+        <div class="gdeco gdeco-amber" aria-hidden="true">
+            <div class="gdrop gdrop-1"></div>
+            <div class="gdrop gdrop-2"></div>
+            <div class="gdrop gdrop-3"></div>
+            <div class="gdrop gdrop-4"></div>
+            <div class="gdrop gdrop-5"></div>
+            <div class="gdrop gdrop-6"></div>
+        </div>
+
+        <!-- Large blue ring (right edge) -->
+        <div class="gdeco gdeco-ring-xl" aria-hidden="true"></div>
+
+        <!-- Bubble cascade (right-center) — Сини мехури -->
+        <div class="gdeco gdeco-cascade" aria-hidden="true">
+            <div class="gbub gbub-1"></div>
+            <div class="gbub gbub-2"></div>
+            <div class="gbub gbub-3"></div>
+            <div class="gbub gbub-4"></div>
+            <div class="gbub gbub-5"></div>
+        </div>
+
+        <!-- Yellow crescent moon (top-right) — nested arcs -->
+        <div class="gdeco gdeco-crescent" aria-hidden="true">
+            <div class="gcrescent-outer"></div>
+            <div class="gcrescent-cutout"></div>
+        </div>
+
+        <!-- Orange flower burst (left side) — layered petals -->
+        <div class="gdeco gdeco-flower" aria-hidden="true">
+            <div class="gpetal gpetal-1"></div>
+            <div class="gpetal gpetal-2"></div>
+            <div class="gpetal gpetal-3"></div>
+            <div class="gpetal gpetal-4"></div>
+            <div class="gpetal gpetal-5"></div>
+            <div class="gflower-center"></div>
+        </div>
+
+        <!-- Red glass disc (bottom-left) — red outer with red inner -->
+        <div class="gdeco gdeco-poppy-disc" aria-hidden="true"></div>
+
+        <!-- Blue concentric rings (top-center) — nested rings -->
+        <div class="gdeco gdeco-rings-blue" aria-hidden="true">
+            <div class="gring gring-outer"></div>
+            <div class="gring gring-mid"></div>
+            <div class="gring gring-inner"></div>
+        </div>
+
+        <!-- Purple-pink helix (bottom-center) — twisted glass form -->
+        <div class="gdeco gdeco-helix" aria-hidden="true">
+            <div class="ghelix-band ghelix-band-1"></div>
+            <div class="ghelix-band ghelix-band-2"></div>
+            <div class="ghelix-band ghelix-band-3"></div>
+        </div>
+
+        <!-- Red teardrop-in-teardrop (upper-left) -->
+        <div class="gdeco gdeco-red-nest" aria-hidden="true">
+            <div class="gnest-outer"></div>
+            <div class="gnest-inner"></div>
+        </div>
+
+        <!-- Purple flower (right edge) — layered petals -->
+        <div class="gdeco gdeco-flower-purple" aria-hidden="true">
+            <div class="gpetal-p gpetal-p-1"></div>
+            <div class="gpetal-p gpetal-p-2"></div>
+            <div class="gpetal-p gpetal-p-3"></div>
+            <div class="gpetal-p gpetal-p-4"></div>
+            <div class="gpetal-p gpetal-p-5"></div>
+            <div class="gflower-center-p"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="logo-display" aria-label="Shmikski">
+                <span class="l1">S</span><span class="l2">H</span><span class="l3">M</span><span class="l4">i</span><span class="l5">K</span><span class="l6">S</span><span class="l7">i</span>
+            </div>
+            <p class="hero-tagline">ръчно изработени стъклени бижута</p>
+            <a href="#collection" class="hero-cta">Виж текущата колекция</a>
+        </div>
+
+        <div class="scroll-indicator">
+            <span class="scroll-line"></span>
+        </div>
+    </section>
+
+    <!-- ===== TICKER TAPE ===== -->
+    <div class="ticker-wrap" aria-hidden="true">
+        <div class="ticker">
+            <span>◇ Ръчна изработка</span>
+            <span>◇ Лимитирани бройки</span>
+            <span>◇ Единствено по рода си</span>
+            <span>◇ _shmiksi_</span>
+            <span>◇ Ръчна изработка</span>
+            <span>◇ Лимитирани бройки</span>
+            <span>◇ Единствено по рода си</span>
+            <span>◇ _shmiksi_</span>   <span>◇ Ръчна изработка</span>
+            <span>◇ Лимитирани бройки</span>
+            <span>◇ Единствено по рода си</span>
+            <span>◇ _shmiksi_</span>
+        </div>
+    </div>
+
+    <!-- ===== COLLECTION ===== -->
+    <section class="collection" id="collection">
+        <div class="collection-header">
+            <div class="drop-announce">
+                <div class="drop-live-row">
+                    <span class="drop-live-dot"></span>
+                    <span>активна серия</span>
+                </div>
+                <div class="drop-season-display" id="dropTag">
+                    <span class="drop-season-name" id="dropSeasonName">Пролетна</span>
+                    <span class="drop-season-word">Серия</span>
+                </div>
+                <div class="drop-color-rule" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p class="drop-byline" id="dropByline">Лимитирани бижута &middot; Ръчно изработено стъкло</p>
+            </div>
+            <h2 class="collection-title" id="collectionTitle">Текуща колекция</h2>
+            <p class="collection-sub" id="collectionSub">Всяко парче е уникално. Щом изчезне — изчезва завинаги.</p>
+
+            <div class="filter-tabs" role="tablist">
+                <button class="filter-btn active" data-filter="all" role="tab">Всички</button>
+                <button class="filter-btn" data-filter="earrings" role="tab">Обеци</button>
+                <button class="filter-btn" data-filter="rings" role="tab">Пръстени</button>
+                <button class="filter-btn" data-filter="necklaces" role="tab">Колиета</button>
+                <button class="filter-btn" data-filter="decorative" role="tab">Декоративни</button>
+            </div>
+        </div>
+
+        <div class="items-grid" id="itemsGrid">
+            <!-- Rendered by script.js -->
+        </div>
+
+        <div class="collection-empty" id="collectionEmpty" style="display:none">
+            <p>Нищо тук все още — провери пак скоро.</p>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <div class="about-inner">
+            <div class="about-visual">
+                <div class="about-ring about-ring--outer"></div>
+                <div class="about-ring about-ring--inner"></div>
+                <div class="about-dot about-dot--1"></div>
+                <div class="about-dot about-dot--2"></div>
+                <div class="about-dot about-dot--3"></div>
+            </div>
+            <div class="about-text">
+                <span class="about-label">За Нас</span>
+                <h2>Стъкло, огън<br><em>и много търпение.</em></h2>
+                <p id="about-p1">Шмикси е еднолично студио, което създава стъклени бижута. Всяка обица, пръстен, гердан и скулптура е оформена изцяло на ръка — без матрици, без компромиси. Никога два еднакви.</p>
+                <p id="about-p2">Работата черпи вдъхновение от органични форми, движение и естественото изящество на несъвършените неща. Нови парчета се появяват редовно. Старите изчезват. Това е идеята.</p>
+                <a href="https://www.instagram.com/_shmiksi_" target="_blank" rel="noopener" class="about-ig-link">
+                    Следи процеса @_shmiksi_ →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="contact">
+        <div class="footer-inner">
+            <div class="footer-logo" aria-label="Shmiksi">
+                <img src="logo-2.png" alt="Shmiksi" style="height:80px; width:auto;">
+            </div>
+            <p class="footer-tagline">ръчно изработени стъклени бижута</p>
+
+            <div class="footer-links">
+                <a href="https://www.instagram.com/_shmiksi_" target="_blank" rel="noopener" class="footer-link">
+                    Instagram
+                </a>
+            </div>
+
+            <p class="footer-note">Всяка бройка е единствена. Направено с любов.</p>
+            <p class="footer-dev">Website by <a href="https://github.com/alexanderStoychev" target="_blank" rel="noopener">Alexander Stoychev</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

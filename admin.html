@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shmiksi — Управление</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Josefin+Sans:wght@100;200&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --c1:#8C1F50;--c2:#3A6B28;--c3:#1A3878;--c4:#C49208;--c5:#C24010;--c6:#2E7830;--c7:#6A30A0;
+    --bg:#FDFCF8;--bg2:#F5F2EA;--bg3:#ECE8DE;
+    --text:#1A1918;--mid:#4A4642;--low:#8A8480;
+    --border:#E0DBCF;--green:#2E7830;--red:#C24010;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
+button,input,textarea,select{font-family:inherit;}
+img{display:block;max-width:100%;}
+
+/* ── LOGO LETTERS ── */
+.l1{color:#8C1F50;}.l2{color:#3A6B28;}.l3{color:#1A3878;}
+.l4{color:#C49208;}.l5{color:#C24010;}.l6{color:#2E7830;}.l7{color:#6A30A0;}
+
+/* ─────────── LOGIN ─────────── */
+#loginScreen{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:24px;
+}
+.login-logo{
+    font-family:'Josefin Sans',sans-serif;font-weight:100;
+    font-size:42px;letter-spacing:.2em;margin-bottom:48px;
+}
+.login-card{
+    width:100%;max-width:380px;background:#fff;
+    border:1px solid var(--border);padding:44px 40px;
+    display:flex;flex-direction:column;gap:16px;
+}
+.login-card h2{
+    font-size:13px;font-weight:400;letter-spacing:.2em;
+    text-transform:uppercase;text-align:center;color:var(--mid);
+}
+.login-card p{font-size:13px;color:var(--low);text-align:center;line-height:1.6;}
+.login-card input[type=password]{
+    width:100%;padding:13px 14px;border:1px solid var(--border);
+    font-size:15px;background:var(--bg);outline:none;
+    transition:border-color .2s;
+}
+.login-card input[type=password]:focus{border-color:var(--text);}
+.err{color:var(--red);font-size:12px;text-align:center;display:none;}
+.btn-primary{
+    background:var(--text);color:var(--bg);
+    font-size:11px;font-weight:500;letter-spacing:.18em;
+    text-transform:uppercase;padding:13px;border:none;
+    cursor:pointer;transition:opacity .2s;width:100%;
+}
+.btn-primary:hover{opacity:.82;}
+
+/* ─────────── ADMIN SHELL ─────────── */
+#adminPanel{display:none;min-height:100vh;flex-direction:column;}
+
+/* Top bar */
+.topbar{
+    position:sticky;top:0;z-index:100;
+    background:var(--text);color:var(--bg);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 28px;height:58px;flex-shrink:0;
+}
+.topbar-logo{
+    font-family:'Josefin Sans',sans-serif;font-weight:100;
+    font-size:18px;letter-spacing:.24em;
+}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.topbar-link{
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:rgba(253,252,248,.55);text-decoration:none;
+    transition:color .2s;
+}
+.topbar-link:hover{color:rgba(253,252,248,.9);}
+.btn-logout{
+    background:none;border:1px solid rgba(253,252,248,.25);
+    color:rgba(253,252,248,.6);font-size:10px;letter-spacing:.15em;
+    text-transform:uppercase;padding:7px 14px;cursor:pointer;
+    transition:background .2s;
+}
+.btn-logout:hover{background:rgba(253,252,248,.08);}
+
+/* Tabs */
+.tabs{
+    background:var(--bg2);border-bottom:1px solid var(--border);
+    display:flex;padding:0 28px;gap:0;
+}
+.tab-btn{
+    font-size:11px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+    background:none;border:none;color:var(--low);padding:16px 20px;
+    cursor:pointer;border-bottom:2px solid transparent;
+    transition:color .2s,border-color .2s;
+}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--text);border-bottom-color:var(--text);}
+
+/* Content area */
+.tab-content{display:none;padding:36px 28px;max-width:1200px;margin:0 auto;width:100%;}
+.tab-content.active{display:block;}
+
+/* ─────────── SHARED FORM ELEMENTS ─────────── */
+.section-head{
+    font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+    padding-bottom:14px;border-bottom:2px solid var(--text);margin-bottom:28px;
+}
+.field{margin-bottom:18px;}
+.field label{
+    display:block;font-size:10px;font-weight:400;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--low);margin-bottom:7px;
+}
+.field input[type=text],
+.field input[type=number],
+.field textarea,
+.field select{
+    width:100%;padding:10px 13px;border:1px solid var(--border);
+    background:var(--bg);font-size:14px;color:var(--text);
+    outline:none;transition:border-color .2s;-webkit-appearance:none;
+    border-radius:0;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--text);}
+.field textarea{resize:vertical;min-height:80px;line-height:1.6;}
+.field-hint{font-size:11px;color:var(--low);margin-top:5px;}
+
+/* Toggle */
+.toggle-row{display:flex;align-items:center;gap:10px;}
+.toggle-sw{position:relative;width:44px;height:24px;flex-shrink:0;}
+.toggle-sw input{opacity:0;width:0;height:0;}
+.slider{
+    position:absolute;inset:0;background:var(--border);
+    border-radius:12px;cursor:pointer;transition:background .2s;
+}
+.slider::before{
+    content:'';position:absolute;width:18px;height:18px;
+    left:3px;top:3px;background:#fff;border-radius:50%;
+    transition:transform .2s;
+}
+.toggle-sw input:checked+.slider{background:var(--green);}
+.toggle-sw input:checked+.slider::before{transform:translateX(20px);}
+.toggle-label{font-size:13px;color:var(--mid);}
+
+/* Upload */
+.upload-box{
+    border:2px dashed var(--border);background:var(--bg2);
+    padding:22px 16px;text-align:center;cursor:pointer;
+    transition:border-color .2s,background .2s;
+}
+.upload-box:hover{border-color:var(--mid);}
+.upload-box.has-img{border-style:solid;border-color:var(--green);}
+.upload-box p{font-size:13px;color:var(--mid);pointer-events:none;}
+.upload-box span{font-size:11px;color:var(--low);pointer-events:none;}
+.upload-preview{
+    display:none;max-width:100%;max-height:160px;
+    object-fit:contain;margin:12px auto 0;
+}
+.or-div{
+    text-align:center;font-size:10px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--low);
+    margin:10px 0;position:relative;
+}
+.or-div::before,.or-div::after{
+    content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border);
+}
+.or-div::before{left:0;}.or-div::after{right:0;}
+
+/* Buttons */
+.btn{
+    font-size:11px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;padding:11px 20px;border:none;cursor:pointer;
+    transition:opacity .2s,background .2s;
+}
+.btn:hover{opacity:.82;}
+.btn-dark{background:var(--text);color:var(--bg);}
+.btn-outline{background:none;border:1px solid var(--border);color:var(--mid);}
+.btn-outline:hover{border-color:var(--text);color:var(--text);}
+.btn-danger{background:none;border:1px solid var(--red);color:var(--red);font-size:10px;padding:6px 11px;}
+.btn-danger:hover{background:var(--red);color:#fff;}
+.btn-sm{padding:6px 12px;font-size:10px;}
+.btn-full{width:100%;}
+
+/* Toast */
+.toast{
+    background:rgba(46,120,48,.1);border:1px solid var(--green);
+    color:var(--green);padding:12px 14px;font-size:12px;
+    text-align:center;display:none;margin-top:10px;letter-spacing:.05em;
+}
+
+/* ─────────── TAB: КОЛЕКЦИЯ ─────────── */
+.settings-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));
+    gap:32px;
+}
+.settings-card{
+    background:#fff;border:1px solid var(--border);padding:28px 24px;
+}
+.settings-card h3{
+    font-size:14px;font-weight:500;margin-bottom:4px;
+}
+.settings-card .hint{
+    font-size:12px;color:var(--low);line-height:1.6;margin-bottom:20px;
+}
+.row-btns{display:flex;gap:8px;margin-top:16px;}
+
+/* ─────────── TAB: ПАРЧЕТА ─────────── */
+.pieces-layout{
+    display:grid;grid-template-columns:380px 1fr;
+    gap:40px;align-items:start;
+}
+@media(max-width:900px){.pieces-layout{grid-template-columns:1fr;}}
+
+.form-panel{background:#fff;border:1px solid var(--border);padding:28px 24px;}
+.form-panel .section-head{margin-bottom:22px;}
+
+/* mode toggle */
+.form-mode-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:20px;
+}
+.form-mode-label{
+    font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;
+}
+.form-mode-label.editing{color:var(--c3);}
+
+/* Items list panel */
+.list-panel{}
+.list-panel .section-head{margin-bottom:16px;}
+.items-count{color:var(--low);font-weight:300;}
+
+.item-row{
+    display:grid;grid-template-columns:68px 1fr auto;
+    gap:14px;align-items:center;padding:14px 0;
+    border-bottom:1px solid var(--border);
+}
+.item-row:last-child{border-bottom:none;}
+.item-thumb{
+    width:68px;height:68px;background:var(--bg2);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;color:var(--low);overflow:hidden;
+}
+.item-thumb img{width:100%;height:100%;object-fit:cover;}
+.item-row-name{font-size:13px;font-weight:500;margin-bottom:3px;}
+.item-row-cat{font-size:10px;letter-spacing:.15em;text-transform:capitalize;color:var(--low);margin-bottom:5px;}
+.item-row-status{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mid);}
+.status-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.dot-on{background:var(--green);}.dot-off{background:var(--border);}
+.badge-new-tag{
+    display:inline-block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--text);color:var(--bg);padding:2px 6px;margin-left:6px;
+}
+.item-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
+
+.empty-list{
+    padding:48px 20px;text-align:center;
+    font-size:14px;color:var(--low);font-style:italic;
+}
+
+/* ─────────── TAB: ЗА НАС ─────────── */
+.about-form{max-width:680px;}
+    </style>
+</head>
+<body>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div id="loginScreen">
+    <div class="login-logo">
+        <span class="l1">S</span><span class="l2">H</span><span class="l3">M</span>
+        <span class="l4">i</span><span class="l5">K</span><span class="l6">S</span><span class="l7">i</span>
+    </div>
+    <div class="login-card">
+        <h2>Управление на сайта</h2>
+        <p>Въведи паролата, за да управляваш колекцията и съдържанието.</p>
+        <input type="password" id="pwInput" placeholder="Парола"
+               onkeydown="if(event.key==='Enter')login()">
+        <button class="btn-primary" onclick="login()">Влез</button>
+        <p class="err" id="loginErr">Грешна парола. Опитай отново.</p>
+    </div>
+</div>
+
+<!-- ══════════ ADMIN PANEL ══════════ -->
+<div id="adminPanel">
+    <div class="topbar">
+        <div class="topbar-logo">
+            <span class="l1">S</span><span class="l2">H</span><span class="l3">M</span>
+            <span class="l4">i</span><span class="l5">K</span><span class="l6">S</span><span class="l7">i</span>
+        </div>
+        <div class="topbar-right">
+            <a href="index.html" target="_blank" class="topbar-link">Виж сайта ↗</a>
+            <button class="btn-logout" onclick="logout()">Изход</button>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-collection">Колекция</button>
+        <button class="tab-btn" data-tab="tab-pieces">Парчета</button>
+        <button class="tab-btn" data-tab="tab-about">За нас</button>
+    </div>
+
+    <!-- ── TAB: КОЛЕКЦИЯ ── -->
+    <div class="tab-content active" id="tab-collection">
+        <div class="settings-grid">
+
+            <div class="settings-card">
+                <h3>Активна серия</h3>
+                <p class="hint">Сезонът се показва голям курсив над продуктите — напр. <em>Пролетна</em>, <em>Лятна</em>, <em>Есенна</em>.</p>
+                <div class="field">
+                    <label>Сезон / Назва</label>
+                    <input type="text" id="setSeriesName" placeholder="Пролетна">
+                </div>
+                <div class="field">
+                    <label>Малкият текст под назвата</label>
+                    <input type="text" id="setDropByline" placeholder="Ограничени парчета · Ръчно изработено стъкло">
+                </div>
+                <div class="row-btns">
+                    <button class="btn btn-dark btn-full" onclick="saveCollection()">Запази</button>
+                </div>
+                <div class="toast" id="toastCollection">Запазено!</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── TAB: ПАРЧЕТА ── -->
+    <div class="tab-content" id="tab-pieces">
+        <div class="pieces-layout">
+
+            <!-- Left: form -->
+            <div class="form-panel">
+                <div class="form-mode-bar">
+                    <span class="form-mode-label" id="formModeLabel">Добави ново парче</span>
+                    <button class="btn btn-outline btn-sm" id="cancelEditBtn" style="display:none" onclick="cancelEdit()">✕ Отказ</button>
+                </div>
+
+                <div class="field">
+                    <label>Име *</label>
+                    <input type="text" id="fName" placeholder="напр. Виолетови обеци">
+                </div>
+
+                <div class="field">
+                    <label>Категория</label>
+                    <select id="fCat">
+                        <option value="earrings">Обеци</option>
+                        <option value="rings">Пръстени</option>
+                        <option value="necklaces">Колиета</option>
+                        <option value="decorative">Декоративни</option>
+                        <option value="other">Друго</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Описание</label>
+                    <textarea id="fDesc" placeholder="Кратко описание на парчето…"></textarea>
+                </div>
+
+                <div class="field">
+                    <label>Цена (€) - незадължително</label>
+                    <input type="number" id="fPrice" placeholder="напр. 45" step="0.01" min="0">
+                </div>
+
+                <div class="field">
+                    <label>Снимки — до 5 (клиентите плъзгат между тях)</label>
+                    <div id="photoSlots" style="display:flex;flex-direction:column;gap:10px;"></div>
+                    <button type="button" class="btn btn-outline btn-sm" id="addPhotoBtn"
+                            onclick="addPhotoSlot()" style="margin-top:10px;width:100%;">+ Добави снимка</button>
+                    <p class="field-hint">Качи от телефон/компютър или постни URL линк.</p>
+                </div>
+
+                <div class="field">
+                    <label>Наличност</label>
+                    <div class="toggle-row">
+                        <label class="toggle-sw"><input type="checkbox" id="fAvail" checked><span class="slider"></span></label>
+                        <span class="toggle-label">Налично</span>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Маркирай като ново</label>
+                    <div class="toggle-row">
+                        <label class="toggle-sw"><input type="checkbox" id="fNew" checked><span class="slider"></span></label>
+                        <span class="toggle-label">Покажи значка "Ново"</span>
+                    </div>
+                </div>
+
+                <input type="hidden" id="editingId">
+                <button class="btn btn-dark btn-full" id="submitBtn" onclick="submitForm()">Добави към колекцията</button>
+                <div class="toast" id="toastPiece"></div>
+            </div>
+
+            <!-- Right: list -->
+            <div class="list-panel">
+                <p class="section-head">Текуща колекция <span class="items-count" id="itemsCount"></span></p>
+                <div id="itemsList"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── TAB: ЗА НАС ── -->
+    <div class="tab-content" id="tab-about">
+        <div class="about-form">
+            <p class="section-head">Текст "За нас"</p>
+            <p style="font-size:13px;color:var(--low);margin-bottom:24px;line-height:1.7;">
+                Промените тук ще се отразят в секцията "За нас" на сайта.
+            </p>
+            <div class="field">
+                <label>Първи параграф</label>
+                <textarea id="aboutP1" rows="5"></textarea>
+            </div>
+            <div class="field">
+                <label>Втори параграф</label>
+                <textarea id="aboutP2" rows="5"></textarea>
+            </div>
+            <button class="btn btn-dark" onclick="saveAbout()">Запази текста</button>
+            <div class="toast" id="toastAbout">Запазено!</div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<script>
+/* ── AUTH ── */
+const PASS = 'shmiksi2024'; // ← промени тук ако искаш друга парола
+
+function login(){
+    if(document.getElementById('pwInput').value===PASS){
+        document.getElementById('loginScreen').style.display='none';
+        document.getElementById('adminPanel').style.display='flex';
+        sessionStorage.setItem('shm_auth','1');
+        initAdmin();
+    } else {
+        document.getElementById('loginErr').style.display='block';
+    }
+}
+function logout(){ sessionStorage.removeItem('shm_auth'); location.reload(); }
+
+if(sessionStorage.getItem('shm_auth')==='1'){
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('adminPanel').style.display='flex';
+}
+
+/* ── TABS ── */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+});
+
+/* ── DATA ── */
+const DEFAULT_ITEMS=[
+    {id:'demo-1',name:'Обеци „Органичен поток"',description:'Прозрачно стъкло, оформено в органични, плавни силуети.',category:'earrings',imageUrl:'',price:null,available:true,isNew:true,dateAdded:'2025-03-15'},
+    {id:'demo-2',name:'Виолетови венчелистчета',description:'Ръчно пресовани виолетови стъклени венчелистчета с бледожълт númер.',category:'earrings',imageUrl:'',price:null,available:true,isNew:false,dateAdded:'2025-03-10'},
+    {id:'demo-3',name:'Пръстен „Сфера"',description:'Сферичен стъклен пръстен с ръчно нарисувани точки.',category:'rings',imageUrl:'',price:null,available:true,isNew:true,dateAdded:'2025-03-12'},
+    {id:'demo-4',name:'Колие „Тъмен цвят"',description:'Опушени стъклени дискове на тънка връв.',category:'necklaces',imageUrl:'',price:null,available:false,isNew:false,dateAdded:'2025-02-28'},
+    {id:'demo-5',name:'Стъклена нарциска',description:'Ръчно издухана нарциска в меко жълто, в собствена ваза.',category:'decorative',imageUrl:'',price:null,available:true,isNew:false,dateAdded:'2025-03-08'},
+    {id:'demo-6',name:'Висулка „Мрамор"',description:'Синьо-мраморно мъниче на копринена връв.',category:'necklaces',imageUrl:'',price:null,available:true,isNew:false,dateAdded:'2025-03-01'},
+    {id:'demo-7',name:'Пръстен „Кехлибар"',description:'Топъл кехлибарен пръстен, гладък на допир.',category:'rings',imageUrl:'',price:null,available:false,isNew:false,dateAdded:'2025-02-20'},
+    {id:'demo-8',name:'Тъмносиня ирисова флора',description:'Ръчно издухана ирисова флора в тъмно кобалтово синьо.',category:'decorative',imageUrl:'',price:null,available:true,isNew:true,dateAdded:'2025-03-14'},
+];
+
+function getItems(){
+    try{ const r=localStorage.getItem('shmiksi_items'); if(r) return JSON.parse(r); }catch(_){}
+    saveItems(DEFAULT_ITEMS); return DEFAULT_ITEMS;
+}
+function saveItems(items){
+    try{ localStorage.setItem('shmiksi_items',JSON.stringify(items)); }
+    catch(e){ alert('Паметта е пълна — изтрий някои парчета или използвай по-малки снимки.'); }
+}
+
+/* ── IMAGE RESIZE ── */
+function resizeImg(file,mw,mh,cb){
+    const c=document.createElement('canvas'), img=new Image();
+    img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>mw||h>mh){const r=Math.min(mw/w,mh/h);w=Math.round(w*r);h=Math.round(h*r);}
+        c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+        cb(c.toDataURL('image/jpeg',.82));URL.revokeObjectURL(img.src);
+    };
+    img.src=URL.createObjectURL(file);
+}
+
+/* ── MULTI-PHOTO SLOTS ── */
+// pendingPhotos: array of {src: 'dataUrl or url', type: 'file'|'url'}
+let pendingPhotos = [];
+
+function addPhotoSlot(prefillSrc) {
+    if(pendingPhotos.length >= 5) { alert('Максимум 5 снимки на парче.'); return; }
+    const idx = pendingPhotos.length;
+    pendingPhotos.push({ src: prefillSrc || '' });
+
+    const slot = document.createElement('div');
+    slot.id = `pslot-${idx}`;
+    slot.style.cssText = 'display:flex;align-items:flex-start;gap:8px;';
+
+    const thumb = document.createElement('div');
+    thumb.id = `pthumb-${idx}`;
+    thumb.style.cssText = 'width:56px;height:56px;flex-shrink:0;background:var(--bg2);border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--low);cursor:pointer;';
+    thumb.title = 'Натисни за смяна';
+
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file'; fileInput.accept = 'image/*'; fileInput.style.display = 'none';
+    fileInput.onchange = function(){ resizeImg(this.files[0], 1000, 1000, d => setSlotPhoto(idx, d)); };
+    thumb.onclick = () => fileInput.click();
+
+    const right = document.createElement('div');
+    right.style.cssText = 'flex:1;display:flex;flex-direction:column;gap:5px;';
+
+    const urlIn = document.createElement('input');
+    urlIn.type = 'text'; urlIn.placeholder = 'или постни URL линк…';
+    urlIn.style.cssText = 'width:100%;padding:8px 10px;border:1px solid var(--border);font-size:13px;background:var(--bg);outline:none;';
+    urlIn.oninput = () => { if(urlIn.value.trim()) setSlotPhoto(idx, urlIn.value.trim()); };
+
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = '✕ Премахни'; removeBtn.type = 'button';
+    removeBtn.style.cssText = 'background:none;border:none;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);cursor:pointer;text-align:left;padding:0;';
+    removeBtn.onclick = () => removePhotoSlot(idx);
+
+    if(prefillSrc) {
+        setSlotPhoto(idx, prefillSrc, false);
+        updateThumb(thumb, prefillSrc);
+        if(!prefillSrc.startsWith('data:')) urlIn.value = prefillSrc;
+    } else {
+        thumb.textContent = '＋';
+    }
+
+    right.append(urlIn, removeBtn);
+    slot.append(thumb, fileInput, right);
+    document.getElementById('photoSlots').appendChild(slot);
+
+    // Attach fileInput reference to thumb for re-trigger
+    thumb._fileInput = fileInput;
+    thumb._idx = idx;
+}
+
+function setSlotPhoto(idx, src, updateArr=true) {
+    if(updateArr) pendingPhotos[idx] = { src };
+    const thumb = document.querySelector(`#pslot-${idx} div:first-child`);
+    if(thumb) updateThumb(thumb, src);
+}
+
+function updateThumb(thumbEl, src) {
+    thumbEl.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = src; img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+    thumbEl.appendChild(img);
+}
+
+function removePhotoSlot(idx) {
+    pendingPhotos[idx] = null; // mark as removed
+    const slot = document.getElementById(`pslot-${idx}`);
+    if(slot) slot.remove();
+}
+
+function getActivePendingPhotos() {
+    return pendingPhotos.filter(p => p && p.src).map(p => p.src);
+}
+
+function clearPhotoSlots() {
+    document.getElementById('photoSlots').innerHTML = '';
+    pendingPhotos = [];
+    document.getElementById('addPhotoBtn').style.display = '';
+}
+
+/* ── FORM: ADD / EDIT ── */
+let editingId=null;
+
+function resetForm(){
+    ['fName','fDesc','fPrice'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('fAvail').checked=true;
+    document.getElementById('fNew').checked=true;
+    document.getElementById('fCat').value='earrings';
+    clearPhotoSlots();
+    editingId=null;
+    document.getElementById('editingId').value='';
+    document.getElementById('submitBtn').textContent='Добави към колекцията';
+    document.getElementById('formModeLabel').textContent='Добави ново парче';
+    document.getElementById('formModeLabel').className='form-mode-label';
+    document.getElementById('cancelEditBtn').style.display='none';
+}
+
+function loadItemIntoForm(id){
+    const item=getItems().find(i=>i.id===id); if(!item) return;
+    resetForm(); // clear first
+    editingId=id;
+    document.getElementById('editingId').value=id;
+    document.getElementById('fName').value=item.name;
+    document.getElementById('fDesc').value=item.description||'';
+    document.getElementById('fPrice').value=item.price||'';
+    document.getElementById('fCat').value=item.category;
+    document.getElementById('fAvail').checked=item.available;
+    document.getElementById('fNew').checked=item.isNew;
+
+    // Pre-fill photos
+    const photos = item.photos && item.photos.length ? item.photos
+        : (item.imageUrl ? [item.imageUrl] : []);
+    photos.forEach(src => addPhotoSlot(src));
+
+    document.getElementById('submitBtn').textContent='Запази промените';
+    document.getElementById('formModeLabel').textContent='Редактирай парче';
+    document.getElementById('formModeLabel').className='form-mode-label editing';
+    document.getElementById('cancelEditBtn').style.display='block';
+    document.getElementById('fName').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function cancelEdit(){ resetForm(); }
+
+function submitForm(){
+    const name=document.getElementById('fName').value.trim();
+    if(!name){ alert('Добави име на парчето.'); return; }
+    const photos = getActivePendingPhotos();
+    const items=getItems();
+
+    if(editingId){
+        const idx=items.findIndex(i=>i.id===editingId);
+        if(idx>-1){
+            const priceVal=document.getElementById('fPrice').value.trim();
+            items[idx]={
+                ...items[idx], name,
+                description:document.getElementById('fDesc').value.trim(),
+                price: priceVal ? priceVal : null,
+                category:document.getElementById('fCat').value,
+                available:document.getElementById('fAvail').checked,
+                isNew:document.getElementById('fNew').checked,
+                photos: photos.length ? photos : (items[idx].photos || []),
+                imageUrl: photos[0] || items[idx].imageUrl || '',
+            };
+        }
+        saveItems(items);
+        showToast('toastPiece','Промените са запазени!');
+    } else {
+        const priceVal=document.getElementById('fPrice').value.trim();
+        const newItem={
+            id:Date.now().toString(), name,
+            description:document.getElementById('fDesc').value.trim(),
+            price: priceVal ? priceVal : null,
+            category:document.getElementById('fCat').value,
+            photos,
+            imageUrl: photos[0] || '',
+            available:document.getElementById('fAvail').checked,
+            isNew:document.getElementById('fNew').checked,
+            dateAdded:new Date().toISOString().slice(0,10),
+        };
+        items.unshift(newItem);
+        saveItems(items);
+        showToast('toastPiece','Парчето е добавено!');
+    }
+    resetForm();
+    renderList();
+}
+
+/* ── LIST ── */
+const CAT_BG={earrings:'Обеци',rings:'Пръстени',necklaces:'Колиета',decorative:'Декоративни',other:'Друго'};
+const CAT_ICON={earrings:'◇',rings:'○',necklaces:'◈',decorative:'✦',other:'◉'};
+
+function renderList(){
+    const items=getItems();
+    const list=document.getElementById('itemsList');
+    const count=document.getElementById('itemsCount');
+    count.textContent=`(${items.length})`;
+    if(!items.length){
+        list.innerHTML='<p class="empty-list">Все още няма парчета — добави първото!</p>';
+        return;
+    }
+    list.innerHTML=items.map(item=>{
+        const photos = item.photos && item.photos.length ? item.photos : (item.imageUrl ? [item.imageUrl] : []);
+        const thumbSrc = photos[0] || '';
+        return `
+        <div class="item-row">
+            <div class="item-thumb">
+                ${thumbSrc ? `<img src="${esc(thumbSrc)}" alt="">` : (CAT_ICON[item.category]||'◇')}
+            </div>
+            <div>
+                <div class="item-row-name">${esc(item.name)}</div>
+                <div class="item-row-cat">${CAT_BG[item.category]||item.category}${item.price?` · €${esc(item.price)}`:''} ${photos.length>1?` · ${photos.length} снимки`:''}</div>
+                <div class="item-row-status">
+                    <span class="status-dot ${item.available?'dot-on':'dot-off'}"></span>
+                    ${item.available?'Налично':'Взето'}
+                    ${item.isNew?'<span class="badge-new-tag">Ново</span>':''}
+                </div>
+            </div>
+            <div class="item-actions">
+                <button class="btn btn-outline btn-sm" onclick="loadItemIntoForm('${item.id}')">Редактирай</button>
+                <button class="btn btn-sm" style="background:none;border:1px solid var(--border);color:var(--mid);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;cursor:pointer;" onclick="toggleAvail('${item.id}')">
+                    ${item.available?'Маркирай Взето':'Маркирай Налично'}
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="deleteItem('${item.id}')">Изтрий</button>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function toggleAvail(id){
+    const items=getItems(), item=items.find(i=>i.id===id);
+    if(item){item.available=!item.available; saveItems(items); renderList();}
+}
+function deleteItem(id){
+    if(!confirm('Сигурен ли си? Парчето ще бъде изтрито.')) return;
+    saveItems(getItems().filter(i=>i.id!==id));
+    if(editingId===id) resetForm();
+    renderList();
+}
+
+/* ── COLLECTION SETTINGS ── */
+function saveCollection(){
+    const name=document.getElementById('setSeriesName').value.trim();
+    const byline=document.getElementById('setDropByline').value.trim();
+    if(name)   localStorage.setItem('shmiksi_series_name', name);
+    if(byline) localStorage.setItem('shmiksi_drop_byline', byline);
+    showToast('toastCollection','Запазено!');
+}
+
+/* ── ABOUT TEXT ── */
+function loadAboutFields(){
+    try{
+        const raw=localStorage.getItem('shmiksi_about');
+        if(!raw) return;
+        const {p1,p2}=JSON.parse(raw);
+        if(p1) document.getElementById('aboutP1').value=p1;
+        if(p2) document.getElementById('aboutP2').value=p2;
+    }catch(_){}
+}
+function saveAbout(){
+    const p1=document.getElementById('aboutP1').value.trim();
+    const p2=document.getElementById('aboutP2').value.trim();
+    localStorage.setItem('shmiksi_about',JSON.stringify({p1,p2}));
+    showToast('toastAbout','Запазено!');
+}
+
+/* ── TOAST ── */
+function showToast(id, msg){
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.textContent=msg; el.style.display='block';
+    setTimeout(()=>el.style.display='none',3000);
+}
+
+/* ── UTILS ── */
+function esc(s){
+    return String(s)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ── INIT ── */
+function initAdmin(){
+    renderList();
+    loadAboutFields();
+    const savedName   = localStorage.getItem('shmiksi_series_name');
+    const savedByline = localStorage.getItem('shmiksi_drop_byline');
+    if(savedName)   document.getElementById('setSeriesName').value=savedName;
+    if(savedByline) document.getElementById('setDropByline').value=savedByline;
+}
+
+if(sessionStorage.getItem('shm_auth')==='1') initAdmin();
+</script>
+</body>
+</html>
